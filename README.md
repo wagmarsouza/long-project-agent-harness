@@ -6,8 +6,10 @@
 
 # VeriMission
 
-**Latest release: [Control 8.4 — Preview 1](docs/release-v2.4.0-rc.1.md).**
-Evidence-qualified counts, native closure, live freshness and frozen audits. Publishing installs nothing.
+**Latest release: [Control 8.5 — Preview 1](docs/release-v2.5.0-rc.1.md).**
+Mandatory wake continuity and evidence-gated assertions on the qualified Control 8.4 runtime. Publishing installs nothing.
+
+[![skills.sh](https://skills.sh/b/wagmarsouza/long-project-agent-harness)](https://skills.sh/wagmarsouza/long-project-agent-harness)
 
 Evidence-based control for long-running projects with AI agents.
 
@@ -26,8 +28,23 @@ The harness uses its host's permissions. Installing a skill does not grant permi
 | Control 8.0 | Task dependencies, search, traceability, context, governed operations | Several workstreams and formal acceptance |
 | [Control 8.1](docs/harness-8.1.md) | Graph projections, PR reports, explicit run imports, cost accounting | Reviewable evidence across agents |
 | [Control 8.2 — public preview](docs/harness-8.2.md) | Native digest producer, protected periodic review, source pinning, automatic boundary consolidation | General long projects, without a domain-tool dependency |
+| [Control 8.3 — public preview](docs/release-v2.3.0-rc.1.md) | Native preservation gates, finite assurance and portable qualification | Projects that must retain accepted obligations across changes |
+| [Control 8.4 — public preview](docs/release-v2.4.0-rc.1.md) | Evidence-qualified quantities, frozen audits and live claim ceilings | Projects that report exact completed-unit counts |
+| [Control 8.5 — public preview](docs/release-v2.5.0-rc.1.md) | Wake continuity, blocker escalation and evidence-gated assertions | Long runs that must keep advancing until a real terminal condition |
 
 Maintained versions use YAML storage. Binary analysis and Renode skills are published separately in [DisasmLedger](https://github.com/wagmarsouza/disasmledger).
+
+## Control 8.5 — Preview 1
+
+Use `skill-harness-v8-5`. Control 8.5 keeps the qualified 8.4 executor unchanged and adds mandatory
+continuity rules for every wake, loop turn, heartbeat and report. It rejects self-declared ceilings
+while acceptance remains unmet, requires concrete blocker-reduction work, and separates linked facts
+from hypotheses and unknowns. Read the [release notes](docs/release-v2.5.0-rc.1.md) and
+[continuity guide](skills/skill-harness-v8-5/references/v85-continuity.md).
+
+```shell
+npx skills add wagmarsouza/long-project-agent-harness --skill skill-harness-v8-5
+```
 
 ## Control 8.4 — Preview 1
 

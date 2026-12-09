@@ -1,0 +1,26 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Current preview",
+      "description": "The latest VeriMission control skill for governed long-running projects.",
+      "skills": [
+        "skill-harness-v8-5"
+      ]
+    },
+    {
+      "title": "Previous controls",
+      "description": "Pinned earlier generations retained for compatibility and reproducibility.",
+      "skills": [
+        "skill-harness-v8-4",
+        "skill-harness-v8-3",
+        "skill-harness-v8-2",
+        "skill-harness-v8-1",
+        "skill-harness-v8-0",
+        "skill-harness-v7-9",
+        "skill-harness-v7-8"
+      ]
+    }
+  ]
+}
