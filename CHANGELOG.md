@@ -1,5 +1,17 @@
 # Changelog
 
+## Publication v2.5.0-rc.1 / Control 8.5 — 2026-12-08
+
+- Added `skill-harness-v8-5` with mandatory wake continuity: unmet acceptance cannot be parked behind
+  a self-declared ceiling, plateau or renamed equivalent.
+- Required every wake to execute an authorized action or produce a concrete, previously untried
+  attack plan for a named obstacle; repeated no-progress wakes escalate through `step-back`.
+- Required facts about primary mission material to carry a linked verified evidence chain, with
+  hypotheses and unknowns kept explicit and scheduled for verification.
+- Retained the qualified Control 8.4 executor, tests, YAML state, preservation, measurement and
+  authority boundaries unchanged. Publication adds no schedule, installation or live migration.
+- Added skills.sh catalog metadata, current installation guidance and release packaging for discovery.
+
 ## Publication v2.4.0-rc.1 / Control 8.4 — 2026-11-11
 
 - Published the qualified generation with standalone harness/skill, usage guides and source-bound receipts.
