@@ -109,7 +109,10 @@ def resources():
         h={p.relative_to(H/directory).as_posix():sha(p) for p in (H/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
         s={p.relative_to(S/directory).as_posix():sha(p) for p in (S/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts}
         # The skill additionally carries its consolidated text reference.
-        if directory=='references':s.pop('harness_v'+GENERATION+'.txt',None)
+        if directory=='references':
+            runtime_generation='8.4' if GENERATION=='8.5' else GENERATION
+            s.pop('harness_v'+runtime_generation+'.txt',None)
+            if GENERATION=='8.5':s.pop('v85-continuity.md',None)
         if h!=s:raise ValueError('Harness/skill resources diverge: '+directory)
     for p in (H/'templates').rglob('*'):
         if p.is_file() and p.read_bytes()!=(S/'assets/templates'/p.relative_to(H/'templates')).read_bytes():
@@ -118,7 +121,9 @@ def resources():
     meta=yaml.safe_load(text.split('---',2)[1])
     if meta.get('name')!='skill-harness-v'+GENERATION.replace('.','-') or not isinstance(meta.get('description'),str) or not meta['description'].strip():
         raise ValueError('Skill metadata invalid')
-    if (H/'CORE.md').read_text(encoding='utf-8') not in text:raise ValueError('Complete core missing from skill')
+    core=(H/'CORE.md').read_text(encoding='utf-8')
+    expected_core=core.split('\n',1)[1] if GENERATION=='8.5' else core
+    if expected_core not in text:raise ValueError('Complete core missing from skill')
     pipeline=[ROOT/'tasks/ci_v83.py',ROOT/('tasks/package_v'+GENERATION.replace('.','')+'.py'),ROOT/'requirements-ci.txt',ROOT/'.github/workflows/ci.yml']
     pipeline+=sorted((ROOT/'tasks/tests').rglob('*.py'))
     if not pipeline[4:]:raise ValueError('CI self-tests missing')
@@ -135,11 +140,12 @@ def main(argv=None):
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--resume',action='store_true')
     parser.add_argument('--timeout',type=int,default=1800)
-    parser.add_argument('--generation',choices=['8.3','8.4'],default='8.3',help='Explicit generation; legacy default remains 8.3')
+    parser.add_argument('--generation',choices=['8.3','8.4','8.5'],default='8.3',help='Explicit generation; legacy default remains 8.3')
     args=parser.parse_args(argv)
     try:
         GENERATION=args.generation
-        H=ROOT/('harnesses/v'+GENERATION)
+        runtime_generation='8.4' if GENERATION=='8.5' else GENERATION
+        H=ROOT/('harnesses/v'+runtime_generation)
         S=ROOT/('skills/skill-harness-v'+GENERATION.replace('.','-'))
         if not 30<=args.timeout<=3600:raise ValueError('Timeout must be 30..3600 seconds per step')
         out=args.output.resolve()
@@ -150,8 +156,8 @@ def main(argv=None):
             'pyyaml':yaml.__version__,'source_sha256':source,'publication':False})
         rows=[]
         for name,start,runner,minimum in [
-            ('unit-harness',(H/'tests').relative_to(ROOT).as_posix(),H/'scripts/result_runner.py',292 if GENERATION=='8.4' else 259),
-            ('unit-skill',(S/'tests').relative_to(ROOT).as_posix(),S/'scripts/result_runner.py',292 if GENERATION=='8.4' else 259),
+            ('unit-harness',(H/'tests').relative_to(ROOT).as_posix(),H/'scripts/result_runner.py',292 if GENERATION in ('8.4','8.5') else 259),
+            ('unit-skill',(S/'tests').relative_to(ROOT).as_posix(),S/'scripts/result_runner.py',292 if GENERATION in ('8.4','8.5') else 259),
             ('unit-ci','tasks/tests',H/'scripts/result_runner.py',10)]:
             case={'path':str(out/(name+'.cases.json')),'run_id':name+'-'+source[:20],
                   'context_sha256':source,'minimum':minimum}

@@ -26,6 +26,19 @@ class CIRunnerTests(unittest.TestCase):
                 self.assertEqual(m.main(['--generation','8.4','--output',temporary]),2)
         finally:m.H,m.S,m.GENERATION=old
         self.assertEqual(m.GENERATION,'8.3')
+
+    def test_generation_85_uses_84_runtime_and_85_skill(self):
+        old=(m.H,m.S,m.GENERATION)
+        try:
+            def inspect_generation():
+                self.assertEqual(m.GENERATION,'8.5')
+                self.assertEqual(m.H,m.ROOT/'harnesses/v8.4')
+                self.assertEqual(m.S,m.ROOT/'skills/skill-harness-v8-5')
+                raise ValueError('Stop before any execution')
+            with tempfile.TemporaryDirectory() as temporary,patch.object(m,'resources',side_effect=inspect_generation):
+                self.assertEqual(m.main(['--generation','8.5','--output',temporary]),2)
+        finally:m.H,m.S,m.GENERATION=old
+        self.assertEqual(m.GENERATION,'8.3')
     def test_packager_uses_explicit_portable_path_order(self):
         spec=importlib.util.spec_from_file_location('ci_packager',m.ROOT/'tasks/package_v83.py')
         packager=importlib.util.module_from_spec(spec);spec.loader.exec_module(packager)
@@ -44,6 +57,7 @@ class CIRunnerTests(unittest.TestCase):
         self.assertEqual(set(matrix['os']),{'ubuntu-24.04','windows-2025','macos-15'})
         self.assertEqual(matrix['python'],['3.11','3.14'])
         self.assertEqual(job['strategy']['fail-fast'],'false')
+        self.assertIn('--generation 8.5',next(step['run'] for step in job['steps'] if step.get('name')=='Run all qualification gates'))
         for step in job['steps']:
             if 'uses' in step:self.assertRegex(step['uses'],r'^actions/[a-z-]+@[0-9a-f]{40}$')
         upload=job['steps'][-1]
