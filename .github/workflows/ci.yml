@@ -46,13 +46,34 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  control-86:
+    name: Control 8.6 / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --requirement requirements-ci.txt
+      - run: python -B -m unittest discover -s skills/skill-harness-v8-6/tests -q
+      - run: python -B tasks/package_v86.py
+
   required:
     name: Qualification required
     if: always()
-    needs: qualification
+    needs: [qualification, control-86]
     runs-on: ubuntu-24.04
     steps:
       - name: Refuse failed, cancelled or skipped qualification
         env:
           QUALIFICATION_RESULT: ${{ needs.qualification.result }}
-        run: test "$QUALIFICATION_RESULT" = success
+          CONTROL_86_RESULT: ${{ needs.control-86.result }}
+        run: test "$QUALIFICATION_RESULT" = success && test "$CONTROL_86_RESULT" = success

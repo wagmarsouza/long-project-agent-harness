@@ -6,7 +6,7 @@
 
 # VeriMission
 
-**Latest release: [Control 8.5 — Preview 1](docs/release-v2.5.0-rc.1.md).**
+**Latest release: [Control 8.6 — Preview 1](docs/release-v2.6.0-rc.1.md).**
 Mandatory wake continuity and evidence-gated assertions on the qualified Control 8.4 runtime. Publishing installs nothing.
 
 [![skills.sh](https://skills.sh/b/wagmarsouza/long-project-agent-harness)](https://skills.sh/wagmarsouza/long-project-agent-harness)
@@ -31,8 +31,17 @@ The harness uses its host's permissions. Installing a skill does not grant permi
 | [Control 8.3 — public preview](docs/release-v2.3.0-rc.1.md) | Native preservation gates, finite assurance and portable qualification | Projects that must retain accepted obligations across changes |
 | [Control 8.4 — public preview](docs/release-v2.4.0-rc.1.md) | Evidence-qualified quantities, frozen audits and live claim ceilings | Projects that report exact completed-unit counts |
 | [Control 8.5 — public preview](docs/release-v2.5.0-rc.1.md) | Wake continuity, blocker escalation and evidence-gated assertions | Long runs that must keep advancing until a real terminal condition |
+| [Control 8.6 — public preview](docs/release-v2.6.0-rc.1.md) | Executed wake actions, primary-operation priority and optional candidate review | Missions needing physical action receipts and review without global wake waits |
 
 Maintained versions use YAML storage. Binary analysis and Renode skills are published separately in [DisasmLedger](https://github.com/wagmarsouza/disasmledger).
+
+## Control 8.6 — Preview 1
+
+Use `skill-harness-v8-6`. The opt-in `wake_policy` makes every selected wake run one pinned
+primary action or a concrete prerequisite, with a durable receipt. Human decisions affect
+only the relevant action; other authorized work continues. An optional `audit_policy`
+requires a candidate-bound independent review before verified cycle closure. Prior missions
+without these policies retain their old behavior. See [release notes](docs/release-v2.6.0-rc.1.md).
 
 ## Control 8.5 — Preview 1
 
